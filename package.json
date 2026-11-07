@@ -1,8 +1,18 @@
 {
   "name": "hanon-fansite",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Unofficial bilingual fan site for Hanon — by Moeko Works",
+  "description": "Hanon Fan Site — an unofficial, non-profit, bilingual (JA/EN) fan site for Hanon (はのん). By Moeko Works.",
+  "license": "MIT",
+  "author": "Moeko Works (https://moekoworks.vercel.app)",
+  "homepage": "https://hanon-fansite.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PastelSalt/hanon-fansite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PastelSalt/hanon-fansite/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"

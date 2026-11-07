@@ -18,7 +18,7 @@
 
 @layer tokens {
   :root {
-    /* ---- colour: brand scales (Hanon blue + penguin gold; contrast ratios in FORHANON.md §5.2) */
+    /* ---- colour: brand scales (Hanon blue + penguin gold; contrast ratios in docs/plans/FORHANON.md §5.2) */
     --sky-50: #f3f9fe;
     --sky-100: #e2f0fb;    /* footer / soft panels */
     --sky-200: #cde4f6;    /* highlights, soft rings */

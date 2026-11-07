@@ -20,7 +20,7 @@ export const OFFICIAL_LINKS = [
   { id: 'booth', label: 'BOOTH (goods)', url: 'https://hanon-goods.booth.pm/' },
 ];
 
-// Artwork credits, researched 2026-10-09 (docs/IMPLEMENTATION_PLAN.md §1.1). null = artist unknown.
+// Artwork credits, researched 2026-10-09 (docs/plans/IMPLEMENTATION_PLAN.md §1.1). null = artist unknown.
 // loader2/loader3 reuse the Discography/Gallery art until the owner adds dedicated loader art.
 export const CREDITS = {
   // clean version of the thumbnail art for Hanon's cover おまえも♡ (youtu.be/w41z2znVTmQ); the X post itself wasn't found

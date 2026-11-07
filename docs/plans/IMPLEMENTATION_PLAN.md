@@ -1,8 +1,8 @@
 # Hanon Fansite — Implementation Plan
 
-> **Version 0.2 — 2026-10-09** (owner: "do all the recommended"; bg3 removed; credits researched). Execution plan for the build described in [`FORHANON.md`](../FORHANON.md).
-> `FORHANON.md` is the **spec** (what and why). This file is the **plan** (in what order, which files, what is still blocking).
-> In Phase 1 a fresh `docs/PROGRESS.md` takes over the day-to-day tracking (resume protocol, checklist, decisions log, session log); this plan stays as the phase map.
+> **Version 0.2 — 2026-10-09** (owner: "do all the recommended"; bg3 removed; credits researched). Execution plan for the build described in [`docs/plans/FORHANON.md`](FORHANON.md).
+> `docs/plans/FORHANON.md` is the **spec** (what and why). This file is the **plan** (in what order, which files, what is still blocking).
+> In Phase 1 a fresh `docs/plans/PROGRESS.md` takes over the day-to-day tracking (resume protocol, checklist, decisions log, session log); this plan stays as the phase map.
 > Markers: ✅ done / decided · ⚠️ verify · ❓ owner input needed · ✋ owner checkpoint (stop and show).
 
 ---
@@ -15,7 +15,7 @@
 | Kotoha source | Available **locally** at `../kotoha-fansite` (`main` @ `e5a5cc3`, includes the performance pass + 2026-10-09 data fixes). It's read-only for us: we copy from it and never change it |
 | Spec questions | Q1–Q9 ✅ and N1–N5 ✅ (2026-10-09, all as recommended) → §4 |
 | Missing logo | ✅ **Recovered** from the Wayback Machine copy of the defunct aiceclass.com (§1.2) |
-| Accounts / infra | ✅ 2026-10-09: live at https://hanon-fansite.vercel.app (Neon `hanon-fansite`, Cloudinary preset `hanon_gallery_signed`, Vercel `hanon-fansite`, private repo `PastelSalt/hanon-fansite`); details in `docs/PROGRESS.md` §3 |
+| Accounts / infra | ✅ 2026-10-09: live at https://hanon-fansite.vercel.app (Neon `hanon-fansite`, Cloudinary preset `hanon_gallery_signed`, Vercel `hanon-fansite`, private repo `PastelSalt/hanon-fansite`); details in `docs/plans/PROGRESS.md` §3 |
 
 ---
 
@@ -87,11 +87,11 @@ Kotoha's `index.html` hard-codes `home-2560` / `news-2560` in the backdrop `srcs
 
 ## 2. Phases
 
-One branch per phase; merge to `main` only with the owner's OK (spec §2 rule 10). Each phase ends with a `docs/PROGRESS.md` session-log entry.
+One branch per phase; merge to `main` only with the owner's OK (spec §2 rule 10). Each phase ends with a `docs/plans/PROGRESS.md` session-log entry.
 
 ### Phase 0 — Planning (this session)
 
-- [x] Read `FORHANON.md` end to end
+- [x] Read `docs/plans/FORHANON.md` end to end
 - [x] Inventory the supplied assets; find what's missing
 - [x] Recover the logo (and the transparent model) from the AiceClass archive
 - [x] Size the rebrand work in the Kotoha code (§2 Phase 1 file list)
@@ -106,8 +106,8 @@ One branch per phase; merge to `main` only with the owner's OK (spec §2 rule 10
    ```
    rsync -a --exclude-from=<list> ../kotoha-fansite/ ./
    ```
-   Exclude: `.git/`, `.kilo/`, `.vercel/`, `node_modules/`, `.env.local`, `previous_failed_attempt_*`, `references/`, `assets/` (keep ours), `public/assets/bg/`, `public/assets/img/`, `public/assets/og-image.jpg`, `public/assets/svg/{clover-fill,clover-outline,divider}.svg` (generated Kotoha art), `public/favicon*`, `public/apple-touch-icon.png`, `docs/kotoha_*.md`, `docs/PROGRESS.md`, `docs/JA_REVIEW_LIST.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/DESIGN_V2_PLAN.md`, `FORHANON.md` (ours is the master), `MIGRATION.md`, `README.md` (rewrite).
-   Keep as references and rebrand: `docs/DESIGN_SYSTEM.md` (the scrapbook vocabulary the spec §5.1 points to), `docs/PERFORMANCE_PLAN.md`.
+   Exclude: `.git/`, `.kilo/`, `.vercel/`, `node_modules/`, `.env.local`, `previous_failed_attempt_*`, `references/`, `assets/` (keep ours), `public/assets/bg/`, `public/assets/img/`, `public/assets/og-image.jpg`, `public/assets/svg/{clover-fill,clover-outline,divider}.svg` (generated Kotoha art), `public/favicon*`, `public/apple-touch-icon.png`, `docs/kotoha_*.md`, `docs/plans/PROGRESS.md`, `docs/JA_REVIEW_LIST.md`, `docs/plans/IMPLEMENTATION_PLAN.md`, `docs/DESIGN_V2_PLAN.md`, `docs/plans/FORHANON.md` (ours is the master), `MIGRATION.md`, `README.md` (rewrite).
+   Keep as references and rebrand: `docs/DESIGN_SYSTEM.md` (the scrapbook vocabulary the spec §5.1 points to), `docs/plans/PERFORMANCE_PLAN.md`.
 3. Delete `public/js/public/motion/wipe.js` (unused; nothing imports it).
 4. Rename/replace pass. The spec §4.2 table **misses several files**; the full list from a grep of the Kotoha repo (hit counts):
    - Spec table files: `package.json`(+lock), `lib/auth.js`, `api/track.js`, `prepaint.js`, `i18n-core.js`, `admin/prepaint.js`, `motion-boot.js`, `motion/prefs.js`, `lib/cloudinary.js`, `.env.example`, `seed-gallery.js`, `lib/password.js`, `api/admin.js`, `prelaunch-reset.js`, `optimize-images.js`, `data.js`, `countdown.js`, `home.js`, `fx.js`, `locales/{en,ja}.json`, `index.html` (64), `tokens.css`, `v2-sprite.svg`, `vercel.json`, `0001_init.sql`, `seed.sql`
@@ -116,7 +116,7 @@ One branch per phase; merge to `main` only with the owner's OK (spec §2 rule 10
    - Identifiers: `kf_` → `hf_` (cookie, `hf_lang`, `hf_motion`), folder/preset/tags per spec §4.2.
 5. One schedule constant: `countdown.js` exports `STREAM_DAYS = [1, 4]` (Mon, Thu), `START_UTC_HOUR = 12`; `home.js` week strip derives its highlighted days from it (removes Kotoha's hard-coded `i === 1 || i === 4`).
 6. Placeholder content: empty Kotoha rows out of `db/seed.sql`, locales reduced to Hanon placeholders, `data.js` CREDITS/SOCIALS emptied (filled in Phases 3–4).
-7. Fresh `docs/PROGRESS.md` (same section structure as Kotoha's: resume protocol, hard rules, objectives, environment facts, key decisions, phase checklist, current focus, open questions, owner action items, technical decisions log, known issues, session log) and an empty `docs/JA_REVIEW_LIST.md`.
+7. Fresh `docs/plans/PROGRESS.md` (same section structure as Kotoha's: resume protocol, hard rules, objectives, environment facts, key decisions, phase checklist, current focus, open questions, owner action items, technical decisions log, known issues, session log) and an empty `docs/JA_REVIEW_LIST.md`.
 8. `npm install` (needs Node ≥ 22; this machine has v26).
 
 **Done when:** `node scripts/dev-server.js` serves the page locally with placeholder content (`npm run dev` is `vercel dev`, which needs a linked Vercel project), and the grep `kotoha|Kotoha|KOTOHA|ことは|ことリス|Kotorisu|kf_|clover|cl-leaf|🍀` finds only intentional hits (duo mentions, sister-site link, the spec itself).

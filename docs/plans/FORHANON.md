@@ -1,8 +1,8 @@
-# FORHANON.md — building the Hanon fan site (sister site of the Kotoha fan site)
+# docs/plans/FORHANON.md — building the Hanon fan site (sister site of the Kotoha fan site)
 
 > **For Claude, in the new Hanon repo.** The owner (Moeko Works) wrote this guide with Claude inside `kotoha-fansite` and pasted it into the new repo.
 > Read the whole file before doing anything. Then work through **§12 Open questions** with the owner (answers recorded there), then follow **§11 Build order**.
-> **Version 1.3 — 2026-10-09** (all of §12 answered; Q9 recorded in the Hanon repo — see §12 and `docs/IMPLEMENTATION_PLAN.md`). Data was researched on 2026-10-09 and is marked ✅ verified / ⚠️ verify before seeding / ❓ unknown.
+> **Version 1.3 — 2026-10-09** (all of §12 answered; Q9 recorded in the Hanon repo — see §12 and `docs/plans/IMPLEMENTATION_PLAN.md`). Data was researched on 2026-10-09 and is marked ✅ verified / ⚠️ verify before seeding / ❓ unknown.
 > **No secrets in this file, ever.** Credentials live only in `.env.local` (git-ignored) and Vercel env vars.
 
 ---
@@ -85,7 +85,7 @@
 
 ### 4.1 Don't copy
 
-`docs/kotoha_*.md`, `docs/JA_REVIEW_LIST.md` content, `docs/PROGRESS.md` history (start a fresh one with the same structure), `previous_failed_attempt_*`, `.kilo/`, `references/` (owner supplies Hanon references), `assets/` and `public/assets/{bg,img}` artwork (owner supplies Hanon art), `.env.local`, `.vercel/`, `node_modules/`. `public/js/public/motion/wipe.js` is unused (the snap it served is gone); drop it unless the owner wants a wipe on nav jumps.
+`docs/kotoha_*.md`, `docs/JA_REVIEW_LIST.md` content, `docs/plans/PROGRESS.md` history (start a fresh one with the same structure), `previous_failed_attempt_*`, `.kilo/`, `references/` (owner supplies Hanon references), `assets/` and `public/assets/{bg,img}` artwork (owner supplies Hanon art), `.env.local`, `.vercel/`, `node_modules/`. `public/js/public/motion/wipe.js` is unused (the snap it served is gone); drop it unless the owner wants a wipe on nav jumps.
 
 ### 4.2 Rename / replace checklist (grep `kotoha|Kotoha|KOTOHA|ことは|ことリス|Kotorisu|kf_|clover|cl-leaf|🍀` and go through every hit)
 
@@ -479,7 +479,7 @@ Before launch: run `npm run prelaunch:reset` only with the owner's go-ahead; aft
 | # | Phase | Done when |
 |---|---|---|
 | 0 | Read this file; ask §12; record answers here | answers recorded |
-| 1 | Bring in the Kotoha code (§4, ✅ Q4), strip Kotoha data, rename identifiers, fresh `docs/PROGRESS.md` (same structure: resume protocol, hard rules, checklist, decisions log, session log) and `MIGRATION.md`-style handoff | site runs locally with placeholder content, no Kotoha leftovers |
+| 1 | Bring in the Kotoha code (§4, ✅ Q4), strip Kotoha data, rename identifiers, fresh `docs/plans/PROGRESS.md` (same structure: resume protocol, hard rules, checklist, decisions log, session log) and `MIGRATION.md`-style handoff | site runs locally with placeholder content, no Kotoha leftovers |
 | 2 | Palette + tokens (§5.2), sprite (§5.3), loader spinner variant | style tile approved by the owner ✋ |
 | 3 | Owner's assets → `npm run images:optimize`; backdrop + loader art wired; accents picked from the art; credits | all sections show Hanon art |
 | 4 | Locale files EN/JA (About, facts, footer, bubbles, marquee, bg words); JA review list | EN↔JA complete |
@@ -503,7 +503,7 @@ Before launch: run `npm run prelaunch:reset` only with the owner's go-ahead; aft
 | Q6 | Special days: March 6 birthday + which anniversary — VTuber debut (July 9), major debut (Sept 1, shared with the unit), or none? | March 6 + July 9 | ✅ 2026-10-09: **March 6 + July 9** |
 | Q7 | Discography scope: include StellaPhizz and "HoneyWorks feat. Hanon" works and Hanon solo vers (as notes), exclude Kotoha-only works? | yes | ✅ 2026-10-09: **yes** |
 | Q8 | Sister-site cross-links in both footers? | yes, after both are live | ✅ 2026-10-09: **yes, once both are live** |
-| Q9 | Does Hanon have a mascot (like Kotoha's) for the cameo / empty states? Which artworks + credits for the 5 sections and 3 loaders? | owner supplies | ✅ 2026-10-09: **no mascot art → SVG penguin sticker**; art mapping + credits as in `docs/IMPLEMENTATION_PLAN.md` §1 (bg3 dropped: artist forbids re-uploads; loaders reuse section art until the owner adds more) |
+| Q9 | Does Hanon have a mascot (like Kotoha's) for the cameo / empty states? Which artworks + credits for the 5 sections and 3 loaders? | owner supplies | ✅ 2026-10-09: **no mascot art → SVG penguin sticker**; art mapping + credits as in `docs/plans/IMPLEMENTATION_PLAN.md` §1 (bg3 dropped: artist forbids re-uploads; loaders reuse section art until the owner adds more) |
 
 ---
 

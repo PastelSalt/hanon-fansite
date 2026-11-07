@@ -1,4 +1,4 @@
-// Behaviour suite (FORHANON.md §9.4): drives the public page in headless Chrome and checks the things that broke or
+// Behaviour suite (docs/plans/FORHANON.md §9.4): drives the public page in headless Chrome and checks the things that broke or
 // mattered on the Kotoha site. Prints one line per check and exits non-zero if any fails.
 // Usage: node scripts/perf/behaviour.js [baseUrl]          (default http://localhost:3000)
 // Gallery/lightbox checks are skipped when the gallery is empty (local preview without Cloudinary).

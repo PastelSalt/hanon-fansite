@@ -1,4 +1,4 @@
-// Scroll smoothness benchmark (FORHANON.md §9.3/§9.4): wheel-scrolls the whole page down and back up in headless
+// Scroll smoothness benchmark (docs/plans/FORHANON.md §9.3/§9.4): wheel-scrolls the whole page down and back up in headless
 // Chrome and records every animation frame (time + scrollY), plus long tasks.
 // Usage: node scripts/perf/scroll-bench.js [baseUrl]
 //   env SIZE=1366x768  CPU=4 (CPU slowdown)  GPU=1 (use the real GPU)  RUNS=2  LANG=en

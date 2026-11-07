@@ -23,7 +23,7 @@ async function emit(file, build) {
   console.log('wrote', path.relative(root, file));
 }
 
-// focal = horizontal centre (0–1) of the subject (Hanon) for the portrait crops. Mapping: docs/IMPLEMENTATION_PLAN.md §1.4.
+// focal = horizontal centre (0–1) of the subject (Hanon) for the portrait crops. Mapping: docs/plans/IMPLEMENTATION_PLAN.md §1.4.
 // Loaders 2 and 3 reuse section art until the owner adds dedicated loader artwork (swap the file here, nothing else).
 const BACKGROUNDS = [
   { name: 'home', file: 'backgrounds/bg6.jpeg', focal: 0.56 },     // Hanon + giant penguin (逢坂レイ)

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | **v0.2 (2026-10-25): live on production** (commit `27caad2`, merge `bb32e5e` into `main`). Checked on a mock preview + production files/`/login`; a real-data check (owner signs in) is still open |
-| **Reference** | Kotoha's plan `../kotoha-fansite/docs/ADMIN_UI_PLAN.md` (read it for the why: problems found, dashboard layout, component list, ground rules) and its commit `dc82320` (the change itself, incl. the wide-screen fix: content max-width = sidebar + 1640px, `auto-fit` grids) |
+| **Reference** | Kotoha's plan `../kotoha-fansite/docs/plans/ADMIN_UI_PLAN.md` (read it for the why: problems found, dashboard layout, component list, ground rules) and its commit `dc82320` (the change itself, incl. the wide-screen fix: content max-width = sidebar + 1640px, `auto-fit` grids) |
 | **Scope** | Same as Kotoha: look and layout of `/admin` + `/login` only, with the data the API already returns. No API/lib/DB/scripts/vercel.json changes, no new libraries, features or dark mode |
 | **Rule** | The two admin panels stay identical in **layout, components, behaviour and locale keys**. Only the **theme** differs |
 

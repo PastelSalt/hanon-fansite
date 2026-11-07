@@ -70,7 +70,7 @@ Compiled from official pages; the wording follows the official 実績 style used
 
 ## 5. Admin panel strings (`public/locales/admin/ja.json`, admin UI refresh 2026-10-25)
 
-Added with the admin UI refresh (`docs/ADMIN_UI_PLAN.md`). Same wording as the Kotoha admin (its `JA_REVIEW_LIST.md`), listed here anyway because the owner asked for every new admin string; one review covers both sites.
+Added with the admin UI refresh (`docs/plans/ADMIN_UI_PLAN.md`). Same wording as the Kotoha admin (its `JA_REVIEW_LIST.md`), listed here anyway because the owner asked for every new admin string; one review covers both sites.
 
 | Key | Japanese | Status |
 |---|---|---|

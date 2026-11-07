@@ -1,7 +1,7 @@
 # PROGRESS.md: Self-Guide, Checklist & Resume Protocol
 
 > **Purpose:** If a coding session gets cut off (token limit, crash, new session), this file tells the next session **exactly where things stand and what to do next**, without re-deriving anything.
-> **The spec is [`../FORHANON.md`](../FORHANON.md); the phase map is [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).** This file tracks execution.
+> **The spec is [`../FORHANON.md`](FORHANON.md); the phase map is [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).** This file tracks execution.
 
 | | |
 |---|---|
@@ -14,7 +14,7 @@
 
 ## 0. RESUME PROTOCOL (do this first, every new session)
 
-1. **Read this whole file**, then `FORHANON.md` §2 (rules), §8 (lessons), §9 (performance rules) and `IMPLEMENTATION_PLAN.md` §1 (assets) + §4 (answers). Don't re-ask decided questions.
+1. **Read this whole file**, then `docs/plans/FORHANON.md` §2 (rules), §8 (lessons), §9 (performance rules) and `IMPLEMENTATION_PLAN.md` §1 (assets) + §4 (answers). Don't re-ask decided questions.
 2. **Check real state; don't trust checkmarks blindly:** `git status`, `git branch`, `git log --oneline -10`. Look for `TODO(resume)` markers.
 3. **Find §6 "Current focus / next action"** and continue from there.
 4. **Update this file after every completed checklist item** (tick, short note, update "Last checkpoint" + §6). Commit small and often, one branch per phase (stacked: each phase branch starts from the previous one).
@@ -23,7 +23,7 @@
 
 ---
 
-## 1. HARD RULES (non-negotiable; full list in FORHANON.md §2)
+## 1. HARD RULES (non-negotiable; full list in docs/plans/FORHANON.md §2)
 
 1. **No secrets in tracked files** (code, SQL, docs, commits, logs). Bootstrap credentials only in `.env.local` and Vercel env vars. Check `git diff --cached` before every commit.
 2. **No permanent deletion of DB content** (archive table; exceptions per FORHANON §2.2).
@@ -132,7 +132,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done & verified · `[!]` blocke
 - [x] Neon project `hanon-fansite` (Singapore, PG 17, db `hanon`) → `db:migrate` + `db:seed`: 8 videos, 15 news, 25 achievements, 23 releases
 - [x] Cloudinary preset `hanon_gallery_signed` + gallery seed: the 7 originals uploaded through the connector's signed upload (no API secret needed locally) as `hanon-fansite/gallery/seed-*`, rows inserted with the `data.js` credits (same result as `npm run gallery:seed`)
 - [x] Vercel project + env vars; private GitHub repo; first production deploy from `main` (`dpl_J6PJT15Kr4y5xLpLCUUxDSRb3KLP`) → https://hanon-fansite.vercel.app
-- [x] Smoke test: page, API (home/gallery/geo), assets, `/login`, `/admin` = 200; `FORHANON.md`, `/assets/backgrounds/*`, `/docs/*`, `/scripts/*` = 404; CSP/HSTS/X-Frame-Options present
+- [x] Smoke test: page, API (home/gallery/geo), assets, `/login`, `/admin` = 200; `docs/plans/FORHANON.md`, `/assets/backgrounds/*`, `/docs/*`, `/scripts/*` = 404; CSP/HSTS/X-Frame-Options present
 - [x] Behaviour suite on production data (local code + read-only API proxy, analytics swallowed): **33/33** incl. the gallery lightbox
 - [x] Sister-site link in the footer ("Sister site: Kotoha fan site 🍀"), Q8 — both sites are live
 - [x] Kotoha footer links back ("Sister site: Hanon fan site 🐧", commit `b4b722b` in the Kotoha repo, auto-deployed); Hanon redeployed (`dpl_CTR3vq3feMRck4JjAuqfYDQVVvCR`); production load in JA: no console/CSP errors
@@ -158,7 +158,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done & verified · `[!]` blocke
 - [x] Nothing readable under 13 px; no overflow 320–1920 px (Phase 4)
 ### Phase 9 — Launch ✋
 
-### Admin UI refresh: port of the Kotoha refresh (plan: `docs/ADMIN_UI_PLAN.md`, branch `admin-ui-refresh`)
+### Admin UI refresh: port of the Kotoha refresh (plan: `docs/plans/ADMIN_UI_PLAN.md`, branch `admin-ui-refresh`)
 > Same layout, components, behaviour and locale keys as the Kotoha admin (its commit `dc82320`); only the theme differs (Sazanami Scrapbook: sky page, cool paper, blue = content, **gold = visitors**, penguin/star/drop/shell sprite icons). Front end only. Merge only with the owner's OK.
 - [x] Plan written (2026-10-25); Hanon's admin JS was byte-identical to Kotoha's pre-refresh JS, so the port = Kotoha's files + Hanon branding + re-themed `admin.css`
 - [x] Built on `admin-ui-refresh`: `admin.html`, `login.html`, `css/admin.css`, `js/admin/{analytics,content,gallery,main,pages,ui}.js`, admin locales, `JA_REVIEW_LIST.md` §5
@@ -171,7 +171,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done & verified · `[!]` blocke
 
 ## 6. CURRENT FOCUS / NEXT ACTION
 
-**2026-10-25: admin UI refresh is live** (merge `bb32e5e`). Next: the owner signs in at https://hanon-fansite.vercel.app/login and walks the panel with real data (dashboard numbers, one edit/save); report anything odd. Details: `docs/ADMIN_UI_PLAN.md` §6.
+**2026-10-25: admin UI refresh is live** (merge `bb32e5e`). Next: the owner signs in at https://hanon-fansite.vercel.app/login and walks the panel with real data (dashboard numbers, one edit/save); report anything odd. Details: `docs/plans/ADMIN_UI_PLAN.md` §6.
 
 Older (Phase 2–8):
 Ask the owner: (1) approve the look (screenshots = style tile ✋), (2) OK to create the Neon project, Cloudinary preset and Vercel project, (3) GitHub repo. Meanwhile, local-only work: Phase 7 harness (perf + behaviour) and the local parts of Phase 8.
@@ -219,7 +219,7 @@ Ask the owner: (1) approve the look (screenshots = style tile ✋), (2) OK to cr
 ## 11. SESSION LOG
 
 ### 2026-10-09: Session 1 (planning → Phase 1)
-- Planning: read FORHANON.md; recovered the Hanon logo (`name_hanon.png`) and transparent front model from the Wayback copy of aiceclass.com; wrote IMPLEMENTATION_PLAN.md.
+- Planning: read docs/plans/FORHANON.md; recovered the Hanon logo (`name_hanon.png`) and transparent front model from the Wayback copy of aiceclass.com; wrote IMPLEMENTATION_PLAN.md.
 - Owner: "do all the recommended"; delete bg3; find the artists on X; use what's available for loaders.
 - Credits: bg4 + bg5 @snowclole, bg7 @Parfait_Pie_12 (byte-identical to the X originals), bg6 逢坂レイ (@6963Saki, via the おまえも♡ cover thumbnail credit); bg1/bg2 unknown; avatar = Hanon's own X icon.
 - Phase 1 done on `phase-1-import` (see §5).
@@ -232,6 +232,6 @@ Ask the owner: (1) approve the look (screenshots = style tile ✋), (2) OK to cr
 
 ### 2026-10-25: Session 3 (admin UI refresh port)
 - Owner asked for the Kotoha admin UI refresh (Kotoha commit `dc82320`) on Hanon, same layout/components/behaviour, Hanon's own theme.
-- Branch `admin-ui-refresh`: Kotoha's refreshed admin files + Hanon branding; `admin.css` re-themed (sky page, cool paper, blue content, gold visitors, navy shadows); clover icons → `.pg` penguin / star / drop / shell; new JA strings → `JA_REVIEW_LIST.md` §5. Plan: `docs/ADMIN_UI_PLAN.md`. Nothing under `api/`, `lib/`, `db/`, `scripts/`, `vercel.json` changed.
+- Branch `admin-ui-refresh`: Kotoha's refreshed admin files + Hanon branding; `admin.css` re-themed (sky page, cool paper, blue content, gold visitors, navy shadows); clover icons → `.pg` penguin / star / drop / shell; new JA strings → `JA_REVIEW_LIST.md` §5. Plan: `docs/plans/ADMIN_UI_PLAN.md`. Nothing under `api/`, `lib/`, `db/`, `scripts/`, `vercel.json` changed.
 - Checked on a scratchpad mock preview (port 3001; read-only proxy of the production public API, fake admin API in memory). All pass (see plan §6).
 - Owner approved → commit `27caad2` (author: the noreply address from rule 7), branch pushed, merged into `main` as `bb32e5e`, pushed; production verified (file hashes match, CSP present, no console errors besides the expected 401). Next: owner's real-data check.

@@ -1,4 +1,4 @@
-// Minimal Chrome DevTools Protocol client for the perf/behaviour/screenshot scripts (FORHANON.md §9.4).
+// Minimal Chrome DevTools Protocol client for the perf/behaviour/screenshot scripts (docs/plans/FORHANON.md §9.4).
 // Launches headless Chrome with a remote-debugging port and talks to one page over Node's global WebSocket
 // (no Puppeteer). Usage:
 //   const chrome = await launchChrome({ width: 1366, height: 768 });

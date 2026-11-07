@@ -1,5 +1,5 @@
 -- seed.sql — initial public content (idempotent: safe to run more than once).
--- Sources (researched 2026-10-09, see FORHANON.md §7/§13 and docs/PROGRESS.md decisions): Hanon's YouTube channel,
+-- Sources (researched 2026-10-09, see docs/plans/FORHANON.md §7/§13 and docs/plans/PROGRESS.md decisions): Hanon's YouTube channel,
 -- lit.link, hakoniwalily.jp news/release pages, Wikipedia (JA) ハコニワリリィ, MusicBrainz (Vox mini-album dates).
 -- Text is single-field and shown as typed in both languages (owner decision). Official Japanese wording is used
 -- where it exists; short summaries written by the developer are listed in docs/JA_REVIEW_LIST.md.

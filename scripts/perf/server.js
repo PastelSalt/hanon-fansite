@@ -1,4 +1,4 @@
-// Test server for the perf/behaviour harness (FORHANON.md §9.4): serves a site's public/ folder with the CSP and
+// Test server for the perf/behaviour harness (docs/plans/FORHANON.md §9.4): serves a site's public/ folder with the CSP and
 // headers from its vercel.json, proxies /api/public/* to a deployed site (read-only GETs, cached in memory) and
 // swallows /api/track (204) so tests never pollute analytics. Lets the same harness run against any build.
 // Usage: node scripts/perf/server.js <siteRoot> <apiOrigin> [port]
