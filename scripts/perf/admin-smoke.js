@@ -158,14 +158,10 @@ r = await owner('POST', '/api/admin/accounts');
 check(`next admin is ${user}3 (numbers never reused)`, r.status === 201 && r.json?.account?.username === `${user}3`, r);
 if (r.json?.account?.id) await owner('DELETE', `/api/admin/accounts/${r.json.account.id}`, { reason: 'smoke test cleanup' });
 
-// ------------------------------------------------------------------ activity, analytics, logout, lockout
+// ------------------------------------------------------------------ activity, logout, lockout
 r = await owner('GET', '/api/admin/activity');
 const acts = JSON.stringify(r.json || {});
 check('activity log records the actions', r.status === 200 && /account\.create/.test(acts) && /archive\.restore/.test(acts), r);
-r = await owner('GET', '/api/admin/analytics?range=30');
-check('analytics dashboard → 200', r.status === 200, r);
-r = await owner('GET', '/api/admin/analytics?range=12');
-check('analytics with a bad range → 400', r.status === 400, r);
 r = await owner('POST', '/api/auth/logout');
 check('logout → 200', r.status === 200, r);
 r = await owner('GET', '/api/admin/summary');

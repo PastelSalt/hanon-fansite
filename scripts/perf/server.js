@@ -1,6 +1,6 @@
 // Test server for the perf/behaviour harness (docs/plans/FORHANON.md §9.4): serves a site's public/ folder with the CSP and
 // headers from its vercel.json, proxies /api/public/* to a deployed site (read-only GETs, cached in memory) and
-// swallows /api/track (204) so tests never pollute analytics. Lets the same harness run against any build.
+// swallows statistics posts (204) so tests are never counted. Lets the same harness run against any build.
 // Usage: node scripts/perf/server.js <siteRoot> <apiOrigin> [port]
 //   e.g. node scripts/perf/server.js . https://hanon-fansite.vercel.app 3200
 import http from 'node:http';
@@ -30,7 +30,7 @@ function headersFor(pathname, res) {
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   headersFor(url.pathname, res);
-  if (url.pathname.startsWith('/api/track')) { res.writeHead(204); return res.end(); }
+  if (url.pathname === '/api/t' && req.method === 'POST') { res.writeHead(204); return res.end(); }
   if (url.pathname.startsWith('/api/')) {
     if (req.method !== 'GET' || !url.pathname.startsWith('/api/public/') || !apiOrigin) { res.writeHead(404); return res.end(); }
     const key = url.pathname + url.search;

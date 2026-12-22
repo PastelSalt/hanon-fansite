@@ -72,21 +72,21 @@ It's made by a fan, for fans: no ads, no tracking cookies, no money involved, an
 | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Front end | **No build step**: semantic HTML, modern CSS and native ES modules in `public/`                                                 |
 | Motion    | [GSAP](https://gsap.com) 3.15 with SplitText, [canvas-confetti](https://github.com/catdad/canvas-confetti), loaded from a CDN with Subresource Integrity |
-| Back end  | Four grouped [Vercel Functions](https://vercel.com/docs/functions) on Node.js: `public`, `auth`, `admin`, `track`              |
+| Back end  | Grouped [Vercel Functions](https://vercel.com/docs/functions) on Node.js: `public`, `auth`, `admin`, `t`                  |
 | Database  | [Neon](https://neon.tech) Postgres with plain SQL migrations; an in-memory [PGlite](https://pglite.dev) copy for local previews |
 | Media     | [Cloudinary](https://cloudinary.com) for fan art; privacy-enhanced YouTube embeds                                               |
-| Analytics | First-party and cookieless: a salted visitor hash, IPs never stored                                                             |
+| Analytics | [TeleMoe](https://github.com/PastelSalt/telemoe): first-party and cookieless, IPs never stored                                |
 | Hosting   | [Vercel](https://vercel.com) with a strict Content Security Policy, Subresource Integrity and HSTS                             |
 
 ```mermaid
 flowchart LR
   visitor([Visitor]) -->|static pages| cdn[Vercel CDN]
   visitor -->|content| public["/api/public"]
-  visitor -->|visit counts| track["/api/track"]
+  visitor -->|visit counts| stats["/api/t"]
   admin([Admin]) -->|password + session| auth["/api/auth"]
   admin --> adminapi["/api/admin"]
   public --> db[(Neon Postgres)]
-  track --> db
+  stats --> db
   auth --> db
   adminapi --> db
   adminapi -->|signed uploads| cloudinary[Cloudinary]
